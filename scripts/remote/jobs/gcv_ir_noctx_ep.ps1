@@ -1,0 +1,3 @@
+# gcv_ir_noctx_ep.ps1 - IR cross-flight folds A,B,C, module-only, 12 epochs, validation probabilities saved every epoch. ASCII only.
+$Root = $env:SP_ROOT; if (-not $Root) { $spWalk = $PSScriptRoot; while ($spWalk -and -not (Test-Path -LiteralPath (Join-Path $spWalk 'envs\py311\python.exe'))) { $spWalk = Split-Path -Parent $spWalk }; $Root = $spWalk }; if (-not $Root) { throw 'project root not found: set SP_ROOT to the folder that holds data, runs and envs' }
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Root\scripts\run_py.ps1" -Tag gcv_ir_noctx_ep -Script "tools\gcv_cls.py" -ArgList "'--root;$Root;--tag;gcv_ir_noctx_ep;--epochs;12;--folds;A,B,C;--mods;IR;--no-context;--save-val-every-epoch'"

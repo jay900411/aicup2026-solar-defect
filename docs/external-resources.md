@@ -1,0 +1,26 @@
+# 外部資源登記（對應規則第 4、7、8 條；每新增一項就登記）
+
+| 名稱 | 用途 | 來源 | 授權 | 備註 |
+|---|---|---|---|---|
+| PyTorch 2.11.0 + cu128 | 訓練與推論 | pytorch.org | BSD-3 | RTX 50 系列需 cu128 |
+| Ultralytics YOLO11（OBB），ultralytics 8.4.203 | 模組定位 | github.com/ultralytics/ultralytics | AGPL-3.0 | 正式用的 yolo11x-obb.pt 是 DOTAv1 預訓練，yolo11s.pt 是 COCO 預訓練、只在實驗用（2026-12-12 依 ultralytics v8.4.203 文件更正）；最終報告揭露，程式碼隨審查交付 |
+| shapely 2.2.0 | 評分幾何；官方裂縫框併入與翻轉框配對（tools/merge_baseline_det.py、tools/geometry_v17.py，在最終答案路徑上） | PyPI | BSD-3 | 與 kit 相同 |
+| bert-score 0.3.12、bert-base-chinese | 本地文字分數；挑選各類成因的代表句（tools/text_score_check.py，代表句在最終答案裡） | PyPI、Hugging Face | MIT、Apache-2.0 | 與 kit 設定相同 |
+| OpenCV（opencv-python 5.0.0.93） | 影像處理 | PyPI | Apache-2.0 | |
+| PEFT 0.17.1／Accelerate 1.7.0 | 正式 Qwen3-VL-8B 的 LoRA 訓練與保存重載 | https://github.com/huggingface/peft 、https://github.com/huggingface/accelerate | Apache Software License，已核對安裝 wheel metadata | 以 --no-deps 安裝至 <ROOT>/envs/vlm_adapter_libs_0171，不更換原有 torch 2.11.0+cu128／transformers 4.57.6；版本清單 requirements/vlm-adapters.txt |
+| Qwen/Qwen3-VL-8B-Instruct | v6：EO 零樣本裂縫分數（與 CNN 裂縫取聯集）；v9d：偽彩色熱點候選把關；v49b：灰階 VLM（LoRA 微調）新增 29 個熱點；v53a：測試 2 VLM（LoRA 微調，訓練含 GAN 偽彩色合成資料）新增 252 個熱點（12/12 更正，原寫「IR 未加入提交」已過時） | https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct | Apache-2.0，2026-11-07 讀取遠端快取 model card 核對 | 已下載 snapshot `0c351dd01ed87e9c1b53cbc748cba10e6187ff3b`；原始推論使用離線快取，舊輸出未保存推論當時完整 provenance，不能將本次事後 hash 偽稱為原生綁定；權重留在 GPU 主機的資料碟 |
+| timm 1.0.31／ConvNeXt-Tiny 預訓練權重 | 模組分類骨幹（IR、EO 分類器、自我訓練、r9t） | PyPI、Hugging Face | Apache-2.0 | 程式以 timm.create_model('convnext_tiny', pretrained=True) 載入，不指定標籤（src/spkit/train_cls.py:284、343）；12/09 GPU 主機的模型快取裡只有 convnext_tiny.in12k_ft_in1k 一份（快取已隨專案資料刪除） |
+| sUAS Infrared Image Dataset for Photovoltaic Module Fault Classification（Schaefer, 2026；Zenodo 10.5281/zenodo.20860870） | M9：IR 熱點分類器的外部訓練切片（12/12 核對：只用在 A/B 實驗 cls_ir_ext_ab_m9a*.ps1，沒進最終答案） | https://zenodo.org/records/20860870 | CC BY 4.0（2026-11-13 由 Zenodo API 的 license 欄位 `cc-by-4.0` 核對） | 3,675 張 8-bit 灰階模組切片（每張已正規化到 0–255）；採用 Cell 249、Multi-Cell 96、substring 類 43 當熱點，Normal 2,835 當正常；Open-Circuit 431、Short Circuit 21 整片均勻發熱，逐片正規化後看不出，排除。檔案只放 GPU 主機 |
+| InfraredSolarModules（Raptor Maps，ICLR 2020 AI for Earth Sciences workshop） | M9：同上（12/12 核對：只用在 A/B 實驗，沒進最終答案） | https://github.com/RaptorMaps/InfraredSolarModules | MIT License（repo 的 LICENSE；條文用語是「Software and associated documentation files」，沒有明寫影像）；README 寫「This dataset can be used for machine learning research to gain efficiencies in the solar industry.」 | 約 2 萬張 24×40 IR 模組切片；類別對應在下載核對後定案（熱點：Cell、Cell-Multi、Diode、Diode-Multi、Cracking、Hot-Spot、Hot-Spot-Multi；正常：No-Anomaly；排除 Offline-Module、Shadowing、Vegetation、Soiling）。授權用語的落差在最終報告照實寫明。檔案只放 GPU 主機 |
+| 東海大學「Drone」（Roboflow Universe，tunghai-university-cqfqx/drone-du48e，v7 2023-08-08） | M11：IR 熱點分類器的外部訓練資料（12/12 核對：東海實驗組分類器 cls_ir_tg_t.ps1 以它訓練；r9t（selftrain_seg0_r9t.ps1）以該分類器第 8 輪為起點並納入東海切片，r9t 經 v16_b 進入最終答案） | https://universe.roboflow.com/tunghai-university-cqfqx/drone-du48e | CC BY 4.0（2026-11-13 由 Roboflow API 的 project.license 與匯出檔 data.yaml 兩處核對，2026-12-12 以 API 再次核對；README 寫 Provided by a Roboflow user） | 4,252 張無人機偽彩色熱影像（匯出時拉成 640×640，使用時拉回 640×512），單一類別 fault 共 11,290 個熱斑框；由隊員的 Roboflow 帳號以 API 下載，zip 274,543,621 bytes、MD5 a6341dda8140f16395bba2fdf60b51fe。使用前和測試 1,392 張做重複比對（`tools/ext_dup_check.py`）：確認重複 0；拉伸重壓的正對照 5/5 抓到；平移的同場景用整體相似度分不出（限制照實揭露）。檔案只放 GPU 主機 |
+| 官方 Baseline（PRB-FPN、Qwen2.5-0.5B SFT；`aicup_tutorial code.zip` 官方程式與權重） | 比較基準；**2026-11-06 起作為流程元件**：其測試集異常框（裂縫、熱點）經 `tools/merge_baseline_det.py` 併入我們的模組框（v5／v5c；v7_ir_detector 的 IR 異常判定只採此來源） | aicup.tw | 依其 LICENSE（壓縮檔已於 2026-12-09 刪除，LICENSE 原文無法再核對；上游 PRBNet_PyTorch 是 GPL-3.0，只能參考）；比賽規則第 8 條要求註明來源 | 以官方程式在 `envs\py312` 重現（`scripts/remote/setup_baseline_env.ps1`、`run_baseline.ps1`），輸出 `runs\baseline_ref\submission.json` |
+| Transformers 4.57.6 | Qwen3-VL 的載入、LoRA 訓練與推論 | PyPI、github.com/huggingface/transformers | Apache-2.0 | 鎖版清單 requirements/remote-windows.txt（2026-12-12 補登記） |
+| torchvision 0.26.0（cu128） | 影像轉換 | PyPI、github.com/pytorch/vision | BSD-3-Clause | 2026-12-12 補登記 |
+| NumPy 2.4.6 | 數值運算 | PyPI | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | 2026-12-12 補登記 |
+| Pillow 13.0.0 | 影像讀寫 | PyPI | MIT-CMU | 2026-12-12 補登記 |
+| scikit-learn 1.9.1 | relhot 邏輯迴歸：它的分數是 v9d 候選池與段 0 自我訓練負樣本的篩選條件之一 | PyPI | BSD-3-Clause | 2026-12-12 補登記 |
+| bitsandbytes 0.50.2 | Qwen3-VL-32B 的 4-bit 量化載入（實驗用，未進最終答案） | PyPI | MIT | 裝在獨立資料夾，不在鎖版清單（2026-12-12 補登記） |
+| Qwen/Qwen3-VL-32B-Instruct | 實驗用：裂縫零樣本判讀、同一片模組多張並排比較、分級問法；相關量測上傳都沒有保留，未進最終答案 | https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct | Apache-2.0（模型卡） | 實驗用的 revision 未留紀錄（2026-12-12 補登記） |
+| timm/vit_base_patch14_dinov2.lvd142m（DINOv2 ViT-B/14） | 合成資料品質的 KID 量測（只當量尺，h7 的過關條件沒用 KID）；線性探針實驗 | https://huggingface.co/timm/vit_base_patch14_dinov2.lvd142m | Apache-2.0 | 2026-12-12 補登記 |
+| timm/wide_resnet50_2.racm_in1k | 11/06 EO 裂縫免訓練補丁異常實驗（暫停，未進最終答案） | https://huggingface.co/timm/wide_resnet50_2.racm_in1k | Apache-2.0 | 2026-12-12 補登記 |
+| SAM 2.1 base | 框幾何驗證實驗（結論否定，未進最終答案） | https://github.com/facebookresearch/sam2 | Apache-2.0（README：checkpoints、demo 與訓練程式依 Apache 2.0） | 權重由 Ultralytics assets 提供（2026-12-12 補登記） |

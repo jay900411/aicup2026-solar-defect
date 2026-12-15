@@ -1,0 +1,3 @@
+# sv_eo_noctx.ps1 - subview fold 1: EO classifier with module-only input (no context), 80x128 crops. ASCII only.
+$Root = $env:SP_ROOT; if (-not $Root) { $spWalk = $PSScriptRoot; while ($spWalk -and -not (Test-Path -LiteralPath (Join-Path $spWalk 'envs\py311\python.exe'))) { $spWalk = Split-Path -Parent $spWalk }; $Root = $spWalk }; if (-not $Root) { throw 'project root not found: set SP_ROOT to the folder that holds data, runs and envs' }
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Root\scripts\run_py.ps1" -Tag sv_eo_noctx -Script "tools\gcv_cls.py" -ArgList "'--root;$Root;--tag;sv_eo_noctx;--epochs;10;--protocol;json;--split-json;$Root\data\derived\subview_folds.json;--folds;1,0;--mods;EO;--aug;basic;--no-context'"

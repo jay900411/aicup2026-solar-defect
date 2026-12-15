@@ -1,0 +1,3 @@
+# train_ir_all_mc.ps1 - IR multi-class (solar_panel, hotspot) detector on all frames. ASCII only.
+$Root = $env:SP_ROOT; if (-not $Root) { $spWalk = $PSScriptRoot; while ($spWalk -and -not (Test-Path -LiteralPath (Join-Path $spWalk 'envs\py311\python.exe'))) { $spWalk = Split-Path -Parent $spWalk }; $Root = $spWalk }; if (-not $Root) { throw 'project root not found: set SP_ROOT to the folder that holds data, runs and envs' }
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Root\scripts\train_obb.ps1" -Data "$Root\data\derived\obb_IR_all_mc\data.yaml" -Name ir_all_mc -Epochs 60 -Imgsz 1280 -Batch 4 -Kv "hsv_h=0,hsv_s=0,flipud=0.5,close_mosaic=10"

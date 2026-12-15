@@ -1,0 +1,26 @@
+{
+  "attempt": "gray_official_pair_suffix_r1",
+  "original_study": "gray_official_pair_v1",
+  "original_out": "runs/research_20261203/vlm_gray_labels/study_v1",
+  "original_control": "grayofficial-e1f251dba95e",
+  "original_control_bundle_sha256": "e1f251dba95e174c1e675a04620537f291c1045bc1e5d6873387e47cbf821d9b",
+  "original_plan_sha256": "cd45d320a07b46f21d6cbda24ae7a2e8965e399ad2c3d90859d7f1dc32180f73",
+  "original_marker": "DONE exit=1 stage=examples_f4_s0",
+  "original_marker_sha256": "5fd1277a1437335db9666359085b37a3eae11da639bf291e36836f18e973429f",
+  "original_log": "logs/gray_official_pair_v1.log",
+  "original_log_sha256": "cdada271f50288a3d0d97eeacf516439a331e258aa8bc64af04e9f30d16f71d8",
+  "frozen_set_sha256": "f7c587880ea47a9d7f26472e8298f01bf328ac9312326a547fa4d0c36fae2d05",
+  "frozen": {
+    "direct_f2_s0": "6e21f1f418fd2780f8dd83f2d7af59d4d435512462e4a2ab6f0941fbf4cd5225",
+    "examples_f2_s0": "e6f3bb1bf7d1bdd390ce8d9dfac60fe420b1cb1cf46a4e460d8beb2021682590",
+    "examples_f1_s0": "89e25c657c2cf2430d305deb6498744a6028fd8626c1f31433ad13fc395b968d",
+    "direct_f1_s0": "753479c0358b50f740f818b740405b2fbbbb752cb6b538de66a376e9be596536",
+    "direct_f3_s0": "e82f2c8c9977e6ab25219d842cd1de2676546b18acaf528f764d7fa5a01d95cd",
+    "examples_f3_s0": "8621bae24f80b8c4ef34e13f9f32f4d22ebdafc9075290a4261d2508d3eb06e7"
+  },
+  "suffix": [[4, "examples"], [4, "direct"]],
+  "out": "runs/research_20261203/vlm_gray_labels/study_v1_recovery1",
+  "success_marker": "DONE exit=0 stage=frozen_suffix_pair",
+  "original_attempt_success": false,
+  "scope": "separately reported cross-attempt comparison; no automatic deployment or submission"
+}

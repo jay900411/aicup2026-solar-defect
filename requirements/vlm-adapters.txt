@@ -1,0 +1,4 @@
+# 以 --no-deps --target <ROOT>/envs/vlm_adapter_libs_0171 安裝；不更換現有 PyTorch。
+# 依賴既有 torch 2.11.0+cu128、transformers 4.57.6、huggingface_hub、numpy、packaging、psutil、PyYAML、safetensors、tqdm。
+peft==0.17.1
+accelerate==1.7.0

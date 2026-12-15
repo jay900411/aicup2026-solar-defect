@@ -1,0 +1,3 @@
+# cls_eo_hr_all.ps1 - final EO classifier on all frames with 2x-resolution crops (160x256). ASCII only.
+$Root = $env:SP_ROOT; if (-not $Root) { $spWalk = $PSScriptRoot; while ($spWalk -and -not (Test-Path -LiteralPath (Join-Path $spWalk 'envs\py311\python.exe'))) { $spWalk = Split-Path -Parent $spWalk }; $Root = $spWalk }; if (-not $Root) { throw 'project root not found: set SP_ROOT to the folder that holds data, runs and envs' }
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Root\scripts\run_py.ps1" -Tag cls_eo_hr_all -Script "src\spkit\train_cls.py" -ArgList "'--crops;$Root\data\derived\crops_rect_hr;--mod;EO;--groups;$Root\data\supplement\SolarDefectDataset_supplement\train_groups.csv;--train-all;--out;$Root\runs\cls\eo_rect_hr_all;--epochs;10;--bs;32'"

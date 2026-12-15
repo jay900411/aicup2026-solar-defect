@@ -1,0 +1,55 @@
+# 資料、權重、輸出一律不進本機與 Git（它們只存在於遠端 5090 / 私人雲端）
+*.zip
+*.tar
+*.tgz
+*.7z
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.mp4
+*.pdf
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.npy
+*.npz
+*.parquet
+*.csv
+*.jsonl
+/data/raw/
+/data/train/
+/data/test/
+/data/supplement/
+/data/evaluation_kit/
+/runs/
+/outputs/
+/models/
+/cache/
+/baseline/
+submission*.json
+*.log
+# 環境
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# Claude Code：只追蹤 .claude/settings.json 與 .claude/rules/，worktrees 與個人設定（CLAUDE.local.md、settings.local.json、hooks）不進 Git
+.claude/*
+!.claude/settings.json
+!.claude/rules/
+CLAUDE.local.md
+# 每台機器各自的路徑設定與任何憑證
+configs/paths.local.yaml
+*.env
+.env*
+.pytest_cache/
+# 本機的上傳檔與重現用副本，不進 Git
+aicup_upload/

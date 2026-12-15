@@ -1,0 +1,3 @@
+# resume_ir_all_mc.ps1 - resume the paused IR multi-class detector from its last.pt (Ultralytics resume keeps all original settings). ASCII only.
+$Root = $env:SP_ROOT; if (-not $Root) { $spWalk = $PSScriptRoot; while ($spWalk -and -not (Test-Path -LiteralPath (Join-Path $spWalk 'envs\py311\python.exe'))) { $spWalk = Split-Path -Parent $spWalk }; $Root = $spWalk }; if (-not $Root) { throw 'project root not found: set SP_ROOT to the folder that holds data, runs and envs' }
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$Root\scripts\run_py.ps1" -Tag train_ir_all_mc_resume -Script "src\spkit\train_obb.py" -ArgList "'--data;$Root\data\derived\obb_IR_all_mc\data.yaml;--name;ir_all_mc;--project;$Root\runs\det;--resume;$Root\runs\det\ir_all_mc\weights\last.pt'"

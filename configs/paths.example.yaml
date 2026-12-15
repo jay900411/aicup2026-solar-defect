@@ -1,0 +1,11 @@
+# 資料根目錄 <ROOT> 的子目錄結構（每台機器都一樣，只有 root 不同）。
+# 目前程式不讀這個檔：工具用命令列參數（--root 等），遠端腳本用環境變數 SP_ROOT（沒設時從腳本或直譯器位置往上找含 envs\py311\python.exe 的資料夾）。
+# root 範例：Windows 'D:/<你的資料夾>/vision'；Linux '/data/vision'；Colab '/content/vision'。實際值不進 Git。
+root: '<ROOT>'
+raw: '${root}/raw'                 # 官方 ZIP 原檔（含 MD5 核對紀錄）
+data: '${root}/data'               # 解壓後：evaluation_kit/ train/ test/ supplement/
+baseline: '${root}/baseline'       # 官方 aicup_tutorial（程式＋權重）
+models: '${root}/models'           # 我們的權重、LoRA、checkpoint
+runs: '${root}/runs'               # 訓練／推論輸出、提交檔
+cache: '${root}/cache'             # hf/ pip/ tmp/（HF_HOME、PIP_CACHE_DIR、TEMP 都指到這）
+python: '${root}/envs/py311/python.exe'
